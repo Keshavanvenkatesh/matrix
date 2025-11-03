@@ -171,6 +171,24 @@ class Matrix:
     def row_mul(l1, l2):
         return sum(l1[i] * l2[i] for i in range(len(l1)))
     
+# ====================================================== edit ============================================================
+
+    def edit_element(self,row,column,new_value):
+        self.matrix[row-1][column-1]=new_value
+    
+    def edit_row(self,row,new_row):
+        if len(new_row)==len(self.matrix):
+            self.matrix[row-1]=new_row
+        else:
+            print("number of rows does not match the matrix!!!")
+
+    def edit_column(self,column,new_column):
+        if len(self.matrix[0])==len(new_column):
+            for i in range(len(self.matrix)):
+                self.matrix[i][column-1]=new_column[i]
+        else:
+            print("the number of columns does not match the matrix")
+    
 # ======================================================= transpose ============================================================
 
     def transpose(self, type="modify"):
@@ -310,10 +328,15 @@ class Matrix:
 Constructor:
   Matrix(list_of_lists)         -> Create a Matrix from nested lists
 
+Edit:
+  edit_element(i,j,element)     -> Edits the given element with row and column
+  edit_row(i,row)               -> Edits the given row
+  edit_column(j,column)         -> Edits the given column
+
 Static Generators:
   Matrix.matrix(m, n)           -> Create an m x n matrix from user input
   Matrix.random(m, n, (a,b))    -> Create an m x n random matrix with values in [a, b]
-  Matrix.identity_matrix(n)      -> Create an n x n identity matrix
+  Matrix.identity_matrix(n)     -> Create an n x n identity matrix
 
 Display:
   obj.show(name)                -> Print the matrix with a label
@@ -325,7 +348,7 @@ Operations:
   m1 * m2                       -> Matrix multiplication
   num * m1                      -> Scalar multiplication
   m1 == m2                      -> Check equality
-  m1 ^ m2                        -> Element-wise product (Hadamard)
+  m1 ^ m2                       -> Element-wise product (Hadamard)
 
 Matrix Functions:
   obj.transpose(type)           -> Transpose matrix
